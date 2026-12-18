@@ -7,6 +7,7 @@ Starter Code: Python Crash Course, Chapter 17,
 hn_submissions.py, page 391.
 Date: December 18, 2026
 """
+import plotly.express as px
 import requests
 from operator import itemgetter
 
@@ -45,3 +46,22 @@ for submission_dict in submission_dicts:
     print("\nTitle:", submission_dict['title'])
     print("Discussion link:", submission_dict['link'])
     print("Comments:", submission_dict['comments'])
+# Prepare data for visualization.
+titles = []
+comments = []
+
+for submission in submission_dicts:
+    title = submission['title']
+    link = submission['link']
+    titles.append(f'<a href="{link}">{title}</a>')
+    comments.append(submission['comments'])
+
+# Create an interactive bar chart.
+fig = px.bar(
+    x=titles,
+    y=comments,
+    title='Most Popular Hacker News Articles',
+    labels={'x': 'Articles', 'y': 'Number of Comments'}
+)
+
+fig.show()
