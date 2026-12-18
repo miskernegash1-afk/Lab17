@@ -25,9 +25,12 @@ for submission_id in submission_ids[:30]:
     submission_r = requests.get(url)
     print(submission_r.status_code)
     response_dict = submission_r.json()
+    # Skip unavailable submissions.
+    if not response_dict:
+      continue
 
     submission_dict = {
-        'title': response_dict['title'],
+        'title': response_dict.get('title', 'Untitled'),
         'link': 'http://news.ycombinator.com/item?id=' + str(submission_id),
         'comments': response_dict.get('descendants', 0)
     }
